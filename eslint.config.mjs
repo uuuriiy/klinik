@@ -1,0 +1,195 @@
+import { defineConfig, globalIgnores } from "eslint/config"
+import nextVitals from "eslint-config-next/core-web-vitals"
+import nextTs from "eslint-config-next/typescript"
+import boundaries from "eslint-plugin-boundaries"
+import prettier from "eslint-config-prettier/flat"
+import tseslint from "typescript-eslint"
+
+import { conditionalRendering } from "./eslint/conditional-rendering.mjs"
+
+// Public entry points of a feature. Everything else inside a feature is private.
+const FEATURE_ENTRY = "index.ts"
+const FEATURE_CMS_ENTRY = "cms/index.ts"
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+
+  // Type-aware TypeScript rules
+  {
+    files: ["**/*.{ts,tsx}"],
+    extends: [tseslint.configs.strictTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
+    },
+  },
+
+  // React rules: conditional rendering, one component per file
+  {
+    files: ["src/**/*.tsx"],
+    plugins: { "conditional-rendering": conditionalRendering },
+    rules: {
+      // `cond ? <X /> : null` is forbidden — use `cond && <X />` (auto-fixable).
+      "conditional-rendering/no-ternary-null": "error",
+      // The left side of a JSX `&&` must be boolean, so `0` / `""` never render.
+      "conditional-rendering/boolean-and-condition": "error",
+      "react/no-multi-comp": "error",
+      "react/jsx-no-useless-fragment": "error",
+      "react/self-closing-comp": "error",
+      "react/function-component-definition": [
+        "error",
+        {
+          namedComponents: "function-declaration",
+          unnamedComponents: "arrow-function",
+        },
+      ],
+    },
+  },
+
+  // Named exports only (Next.js route/config files are the exception)
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "src/app/**/{page,layout,loading,error,not-found,template,default,global-error,opengraph-image,icon,sitemap,robots,manifest}.tsx",
+      "src/app/**/{route,sitemap,robots,manifest}.ts",
+    ],
+    rules: {
+      "no-restricted-exports": [
+        "error",
+        {
+          restrictDefaultExports: {
+            direct: true,
+            named: true,
+            defaultFrom: true,
+            namedFrom: true,
+            namespaceFrom: true,
+          },
+        },
+      ],
+    },
+  },
+
+  // Feature-based architecture boundaries
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { boundaries },
+    settings: {
+      "import/resolver": { typescript: { alwaysTryTypes: true } },
+      "boundaries/include": ["src/**/*"],
+      "boundaries/elements": [
+        { type: "app", pattern: "src/app" },
+        { type: "studio", pattern: "src/studio" },
+        { type: "feature", pattern: "src/features/*", capture: ["featureName"] },
+        { type: "shared", pattern: "src/shared" },
+      ],
+    },
+    rules: {
+      "boundaries/no-unknown-files": "error",
+      "boundaries/dependencies": [
+        "error",
+        {
+          default: "disallow",
+          policies: [
+            // app (routes) composes features through their public API
+            {
+              from: { element: { type: "app" } },
+              allow: {
+                to: [
+                  { element: { type: "app" } },
+                  { element: { type: "shared" } },
+                  { element: { type: "studio" } },
+                  { element: { type: "feature", fileInternalPath: FEATURE_ENTRY } },
+                ],
+              },
+            },
+            // a feature may use its own files, shared, and other features' public API
+            {
+              from: { element: { type: "feature" } },
+              allow: {
+                to: [
+                  {
+                    element: {
+                      type: "feature",
+                      captured: { featureName: "{{from.element.captured.featureName}}" },
+                    },
+                  },
+                  { element: { type: "feature", fileInternalPath: FEATURE_ENTRY } },
+                  { element: { type: "shared" } },
+                ],
+              },
+            },
+            // Sanity Studio collects schema types from each feature's cms entry
+            {
+              from: { element: { type: "studio" } },
+              allow: {
+                to: [
+                  { element: { type: "studio" } },
+                  { element: { type: "shared" } },
+                  { element: { type: "feature", fileInternalPath: FEATURE_CMS_ENTRY } },
+                ],
+              },
+            },
+            // shared knows nothing about features, routes or the studio
+            {
+              from: { element: { type: "shared" } },
+              allow: { to: { element: { type: "shared" } } },
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Generated shadcn/ui primitives (vendor code, regenerated by the CLI): keep them
+  // diffable against upstream instead of rewriting them to project style.
+  {
+    files: ["src/shared/ui/**/*.tsx"],
+    rules: {
+      "react/no-multi-comp": "off",
+      "react/function-component-definition": "off",
+      "conditional-rendering/no-ternary-null": "off",
+      "conditional-rendering/boolean-and-condition": "off",
+      "@typescript-eslint/no-unnecessary-condition": "off",
+    },
+  },
+
+  // Tests
+  {
+    files: ["**/*.test.{ts,tsx}", "tests/**/*.ts"],
+    rules: {
+      "react/no-multi-comp": "off",
+      "@typescript-eslint/no-non-null-assertion": "off",
+      // Asymmetric matchers (expect.any, expect.objectContaining) are typed `any`.
+      "@typescript-eslint/no-unsafe-assignment": "off",
+    },
+  },
+
+  // Plain config files are not part of the TS project
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+
+  prettier,
+
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "coverage/**",
+    "playwright-report/**",
+    "test-results/**",
+    ".lighthouseci/**",
+    "next-env.d.ts",
+    "src/shared/cms/sanity.types.ts",
+  ]),
+])
+
+export default eslintConfig
