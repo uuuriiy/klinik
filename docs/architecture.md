@@ -6,7 +6,12 @@
 src/
   app/        Routes only. Thin pages/layouts that compose features.
   features/   Business features. Each one owns its UI, logic, data access and CMS schema.
-  shared/     Feature-agnostic building blocks: ui (shadcn), lib, config, cms client.
+  shared/     Feature-agnostic building blocks:
+                ui/          shadcn primitives (generated — restyle, don't refactor)
+                components/  editorial sections: Section, PageHero, StepList, FaqList, CtaBand…
+                cms/         Sanity client + reusable schema objects (fact, faqItem…)
+                types/       content shapes shared by features (TitledText, Fact, FaqItem…)
+                config/, lib/
   studio/     Sanity Studio config — collects schema types from features.
 tests/
   e2e/        Playwright specs
@@ -25,6 +30,31 @@ tests/
 A feature's `index.ts` is its **public API**. Everything else inside the folder is private and can
 change freely. `cms/index.ts` is a second entry point, used only by the Studio, so schema code never
 ends up in page bundles.
+
+## Features and routes
+
+| Feature           | Routes                                               | Owns                                                             |
+| ----------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `home`            | `/`                                                  | Hero ("Що вас турбує?"), stats band, bento, why-us, patient path |
+| `services`        | `/services`, `/services/[slug]`, `/regions/[slug]`   | Methods + body regions, body map, region chips                   |
+| `doctors`         | `/team`, `/team/[slug]`                              | Team grid, profile, `DoctorsSection` teaser                      |
+| `rehabilitation`  | `/rehabilitation`, `/rehabilitation/[slug]`          | Programs and equipment-based therapy                             |
+| `news`            | `/news`, `/news/category/[category]`, `/news/[slug]` | Articles (Portable Text), category filter                        |
+| `contacts`        | `/contacts`                                          | Details, map, route from the entrance                            |
+| `legal`           | `/privacy`                                           | Privacy policy (draft — legal review before launch)              |
+| `booking-request` | `/booking` + in-page `#booking`                      | Request form; accepts a preselected service/doctor               |
+| `layout`          | all                                                  | Header (CMS-driven mega menu), footer, mobile bar, 404           |
+
+Pages that combine features (a service page shows its doctors) do the composing in the route,
+so features never import each other's internals. Every data reader falls back to the feature's
+`model/sample-*.ts` while Sanity is not connected.
+
+### Design system
+
+Warm editorial: paper `background`, forest-teal `primary`, `sand` sections, `clay` accents, and at most
+one `Section tone="forest"` band per page. Literata (serif, headings) + Onest (sans, body), both with
+Cyrillic. Tokens live in `src/app/globals.css`; swap them when the brand arrives.
+`PlaceholderImage` / `DoctorPortrait` mark where original photography goes.
 
 ## Anatomy of a feature
 

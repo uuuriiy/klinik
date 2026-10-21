@@ -11,7 +11,10 @@ const isNullish = (node) =>
   (node.type === "Literal" && node.value === null) ||
   (node.type === "Identifier" && node.name === "undefined")
 
-const isInsideJsx = (node) => node.parent.type === "JSXExpressionContainer"
+// Rendered JSX children only — attribute values (`aria-current={a ? "page" : undefined}`)
+// legitimately need `undefined`, and `&&` there would pass `false` to the DOM.
+const isRenderedChild = (node) =>
+  node.parent.type === "JSXExpressionContainer" && node.parent.parent.type !== "JSXAttribute"
 
 function isBooleanType(type) {
   if (type.isUnion()) return type.types.every(isBooleanType)
@@ -55,7 +58,7 @@ const noTernaryNull = {
 
     return {
       ConditionalExpression(node) {
-        if (!isInsideJsx(node)) return
+        if (!isRenderedChild(node)) return
 
         const nullInAlternate = isNullish(node.alternate)
         const nullInConsequent = isNullish(node.consequent)
@@ -122,7 +125,11 @@ const booleanAndCondition = {
 
     // For chains (`a && b && <X />`) the left side is `a && b`, whose type keeps
     // any non-boolean falsy member of `a`, so one check covers every operand.
-    return { "JSXExpressionContainer > LogicalExpression": check }
+    return {
+      "JSXExpressionContainer > LogicalExpression"(node) {
+        if (isRenderedChild(node)) check(node)
+      },
+    }
   },
 }
 

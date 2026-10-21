@@ -1,7 +1,10 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // Doctor photos and article covers uploaded in Sanity.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

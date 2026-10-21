@@ -83,6 +83,40 @@ describe("BookingRequestForm", () => {
     expect(await screen.findByText("Оберіть послугу зі списку")).toBeInTheDocument()
   })
 
+  it("keeps optional details collapsed so the form starts with 3 fields", () => {
+    render(<BookingRequestForm services={services} doctors={doctors} />)
+
+    const details = screen.getByText("Уточнити лікаря, дату та час").closest("details")
+    expect(details).not.toHaveAttribute("open")
+    expect(details).toContainElement(screen.getByLabelText(/Бажана дата/))
+    expect(details).toContainElement(screen.getByRole("combobox", { name: /Лікар/ }))
+  })
+
+  it("shows a preselected doctor outside the optional details", () => {
+    render(<BookingRequestForm services={services} doctors={doctors} defaultDoctorId="doc-1" />)
+
+    const doctor = screen.getByRole("combobox", { name: /Лікар/ })
+    expect(doctor).toHaveTextContent("Іван Коваль")
+    expect(doctor.closest("details")).toBeNull()
+  })
+
+  it("opens the optional details when a field inside is invalid", async () => {
+    submit.mockResolvedValue({
+      status: "invalid",
+      fieldErrors: { preferredDate: "Оберіть дату не раніше сьогоднішньої" },
+    })
+    const user = userEvent.setup()
+    render(<BookingRequestForm services={services} doctors={doctors} />)
+
+    await fillValidForm(user)
+    await user.click(screen.getByRole("button", { name: "Надіслати заявку" }))
+
+    expect(await screen.findByText("Оберіть дату не раніше сьогоднішньої")).toBeInTheDocument()
+    expect(screen.getByText("Уточнити лікаря, дату та час").closest("details")).toHaveAttribute(
+      "open",
+    )
+  })
+
   it("hides the doctor field when there are no doctors", () => {
     render(<BookingRequestForm services={services} doctors={[]} />)
 

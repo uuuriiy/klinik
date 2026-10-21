@@ -13,7 +13,7 @@ export function ConsentField({ error }: ConsentFieldProps) {
     <Field orientation="horizontal" data-invalid={error !== undefined}>
       <Checkbox {...fieldA11yProps("consent", error)} />
       <div className="grid gap-1">
-        <FieldLabel htmlFor="consent" className="font-normal">
+        <FieldLabel htmlFor="consent" className="text-base leading-snug font-normal">
           <span>
             Погоджуюсь з{" "}
             <Link href="/privacy" className="underline underline-offset-4">

@@ -1,1 +1,7 @@
+export { HomeBodyMap } from "./components/home-body-map"
 export { HomeHero } from "./components/home-hero"
+export { HomePatientPath } from "./components/home-patient-path"
+export { HomeRehabilitation } from "./components/home-rehabilitation"
+export { HomeServices } from "./components/home-services"
+export { HomeStats } from "./components/home-stats"
+export { HomeWhyUs } from "./components/home-why-us"

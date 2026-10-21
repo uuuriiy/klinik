@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 
+import { orderField, slugField, stringList } from "@/shared/cms/object-types"
+
 export const doctorType = defineType({
   name: "doctor",
   title: "Лікар",
@@ -7,17 +9,11 @@ export const doctorType = defineType({
   fields: [
     defineField({
       name: "name",
-      title: "ПІБ",
+      title: "Ім'я та прізвище",
       type: "string",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "slug",
-      title: "URL",
-      type: "slug",
-      options: { source: "name" },
-      validation: (rule) => rule.required(),
-    }),
+    slugField("name"),
     defineField({
       name: "photo",
       title: "Фото",
@@ -25,21 +21,59 @@ export const doctorType = defineType({
       options: { hotspot: true },
       fields: [defineField({ name: "alt", title: "Alt-текст", type: "string" })],
     }),
-    defineField({ name: "position", title: "Посада", type: "string" }),
-    defineField({ name: "qualification", title: "Кваліфікація", type: "string" }),
     defineField({
-      name: "specialties",
-      title: "Напрямки",
+      name: "role",
+      title: "Посада",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({ name: "credentials", title: "Науковий ступінь / категорія", type: "string" }),
+    defineField({
+      name: "badge",
+      title: "Позначка на фото",
+      type: "string",
+      description: "Напр. «Професор», «Керівник центру»",
+    }),
+    defineField({
+      name: "experienceYears",
+      title: "Досвід, років",
+      type: "number",
+      validation: (rule) => rule.min(0).integer(),
+    }),
+    stringList("focusAreas", "Напрями (теги, до 3)"),
+    defineField({
+      name: "services",
+      title: "Методи лікування",
       type: "array",
       of: [defineArrayMember({ type: "reference", to: [{ type: "service" }] })],
     }),
     defineField({
       name: "bio",
-      title: "Біографія",
+      title: "Про лікаря (абзаци)",
       type: "array",
-      of: [defineArrayMember({ type: "block" })],
+      of: [defineArrayMember({ type: "text", rows: 4 })],
     }),
-    defineField({ name: "order", title: "Порядок у списку", type: "number", initialValue: 100 }),
+    defineField({
+      name: "education",
+      title: "Освіта та кваліфікація",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "educationEntry",
+          fields: [
+            defineField({ name: "year", title: "Рік", type: "string" }),
+            defineField({ name: "title", title: "Ступінь / спеціальність", type: "string" }),
+            defineField({ name: "place", title: "Заклад", type: "string" }),
+          ],
+          preview: { select: { title: "title", subtitle: "year" } },
+        }),
+      ],
+    }),
+    stringList("languages", "Мови консультацій"),
+    defineField({ name: "quote", title: "Цитата лікаря", type: "text", rows: 2 }),
+    orderField,
   ],
-  preview: { select: { title: "name", subtitle: "position", media: "photo" } },
+  orderings: [{ title: "Порядок", name: "orderAsc", by: [{ field: "order", direction: "asc" }] }],
+  preview: { select: { title: "name", subtitle: "role", media: "photo" } },
 })

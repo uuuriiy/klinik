@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test"
 
-const PORT = 3000
+// Override with E2E_PORT to run next to a `pnpm dev` already on 3000.
+const PORT = Number(process.env.E2E_PORT ?? 3000)
 const isCI = !!process.env.CI
 
 export default defineConfig({

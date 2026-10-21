@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next"
-import { Manrope } from "next/font/google"
+import { Literata, Onest } from "next/font/google"
 
 import { siteConfig } from "@/shared/config/site"
 
 import "./globals.css"
 
-// Placeholder typeface (Cyrillic support) until the brand font is known.
-const fontSans = Manrope({
+// Serif display (headings) over a sans body — both with full Ukrainian Cyrillic.
+// Onest is a Ukrainian-designed typeface. Swap here when brand fonts are known.
+const fontSans = Onest({
   variable: "--font-sans",
   subsets: ["latin", "cyrillic"],
+})
+
+const fontSerif = Literata({
+  variable: "--font-serif",
+  subsets: ["latin", "cyrillic"],
+  axes: ["opsz"],
 })
 
 export const metadata: Metadata = {
@@ -19,12 +26,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#faf8f3",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className={`${fontSans.variable} h-full antialiased`}>
+    <html lang="uk" className={`${fontSans.variable} ${fontSerif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

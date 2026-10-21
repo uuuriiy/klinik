@@ -1,2 +1,6 @@
-export { getDoctorOptions } from "./api/get-doctor-options"
-export type { DoctorOption } from "./model/types"
+export { getDoctor, getDoctorOptions, getDoctors } from "./api/doctors"
+export { DoctorProfile } from "./components/doctor-profile"
+export { DoctorsSection } from "./components/doctors-section"
+export { TeamPage } from "./components/team-page"
+export { doctorHref } from "./lib/routes"
+export type { DoctorOption, DoctorSummary } from "./model/types"

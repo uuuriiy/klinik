@@ -24,7 +24,7 @@ test.describe("site layout", () => {
 
     await menu.getByRole("link", { name: "Записатися на прийом" }).click()
     await expect(menu).toBeHidden()
-    await expect(page).toHaveURL(/#booking$/)
+    await expect(page).toHaveURL(/\/booking$/)
   })
 
   test("mobile: sticky call/book bar is shown", async ({ page }, testInfo) => {

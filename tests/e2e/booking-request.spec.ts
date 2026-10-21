@@ -23,6 +23,7 @@ test.describe("booking request", () => {
     await form.getByLabel("Телефон").fill("067 123 45 67")
     await form.getByRole("combobox", { name: "Послуга" }).click()
     await page.getByRole("option", { name: "Артроскопія" }).click()
+    await form.getByText("Уточнити лікаря, дату та час").click()
     await form.getByLabel("Бажана дата").fill("2026-11-03")
     await form.getByRole("checkbox").click()
     await form.getByRole("button", { name: "Надіслати заявку" }).click()
