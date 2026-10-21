@@ -14,7 +14,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./tests/setup/vitest.setup.ts"],
-    include: ["src/**/*.test.{ts,tsx}"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
     restoreMocks: true,
     unstubEnvs: true,
     coverage: {
@@ -25,6 +25,9 @@ export default defineConfig({
         "src/app/**",
         "src/studio/**",
         "src/**/cms/**",
+        // Static copy and sample data: nothing to execute.
+        "src/**/model/*-content.ts",
+        "src/**/model/sample-*.ts",
         "src/**/*.test.*",
       ],
       thresholds: {

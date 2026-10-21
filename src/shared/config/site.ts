@@ -1,10 +1,20 @@
+/**
+ * Canonical origin for metadata, sitemaps and structured data.
+ * NEXT_PUBLIC_SITE_URL wins; on Vercel it falls back to the production domain Vercel exposes.
+ */
+function siteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
+  const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL
+  return vercelHost ? `https://${vercelHost}` : "http://localhost:3000"
+}
+
 // Placeholder clinic details — replace with the client's real data before launch.
 export const siteConfig = {
   name: "Клініка",
   legalName: "Центр ортопедії, травматології та реабілітації",
   description: "Ортопедія, травматологія та реабілітація: консультації, операції, відновлення.",
   locale: "uk_UA",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl(),
   phone: {
     display: "+38 (000) 000-00-00",
     href: "tel:+380000000000",

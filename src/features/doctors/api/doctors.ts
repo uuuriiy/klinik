@@ -3,7 +3,6 @@ import { defineQuery } from "next-sanity"
 
 import { sanityFetch } from "@/shared/cms/client"
 
-import { SAMPLE_DOCTORS } from "../model/sample-doctors"
 import type { DoctorDetail, DoctorOption, DoctorSummary } from "../model/types"
 
 const SUMMARY_PROJECTION = `"id": _id, "slug": slug.current, name, role, credentials, badge,
@@ -22,39 +21,12 @@ const DOCTOR_QUERY = defineQuery(
   }`,
 )
 
-function toSummary(doctor: DoctorDetail): DoctorSummary {
-  const {
-    id,
-    slug,
-    name,
-    role,
-    credentials,
-    badge,
-    experienceYears,
-    focusAreas,
-    serviceSlugs,
-    photo,
-  } = doctor
-  return {
-    id,
-    slug,
-    name,
-    role,
-    credentials,
-    badge,
-    experienceYears,
-    focusAreas,
-    serviceSlugs,
-    photo,
-  }
-}
-
 export async function getDoctors(): Promise<DoctorSummary[]> {
   "use cache"
   cacheTag("doctor")
   cacheLife("hours")
 
-  return sanityFetch(DOCTORS_QUERY, SAMPLE_DOCTORS.map(toSummary))
+  return sanityFetch<DoctorSummary[]>(DOCTORS_QUERY)
 }
 
 export async function getDoctor(slug: string): Promise<DoctorDetail | null> {
@@ -62,8 +34,7 @@ export async function getDoctor(slug: string): Promise<DoctorDetail | null> {
   cacheTag("doctor")
   cacheLife("hours")
 
-  const fallback = SAMPLE_DOCTORS.find((doctor) => doctor.slug === slug) ?? null
-  return sanityFetch(DOCTOR_QUERY, fallback, { slug })
+  return sanityFetch<DoctorDetail | null>(DOCTOR_QUERY, { slug })
 }
 
 export async function getDoctorsByService(serviceSlug: string): Promise<DoctorSummary[]> {

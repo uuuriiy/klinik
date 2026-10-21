@@ -17,7 +17,8 @@ export interface DoctorSummary {
   credentials: string
   /** Short highlight shown on the photo ("Професор", "Керівник центру"). */
   badge?: string
-  experienceYears: number
+  /** Empty in the CMS → the experience line is hidden. */
+  experienceYears?: number | null
   focusAreas: string[]
   /** Uploaded in Sanity; a monogram placeholder is shown until then. */
   photo?: DoctorPhoto | null

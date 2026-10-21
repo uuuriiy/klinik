@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 20
     env:
       NOTIFIER_MODE: console
+      # Public read-only project config — the site has no content without Sanity.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: rw3g5b3f
+      NEXT_PUBLIC_SANITY_DATASET: production
     steps:
       - uses: actions/checkout@v5
 

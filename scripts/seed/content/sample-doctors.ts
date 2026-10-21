@@ -1,6 +1,6 @@
-import type { DoctorDetail } from "./types"
+import type { DoctorDetail } from "../../../src/features/doctors/model/types"
 
-// Fictional sample team shown while Sanity is not connected — not real people.
+// Seed content for `pnpm seed`: a fictional sample team — not real people.
 export const SAMPLE_DOCTORS: DoctorDetail[] = [
   {
     id: "doctor-andrii-melnyk",

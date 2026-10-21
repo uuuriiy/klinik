@@ -3,7 +3,6 @@ import { defineQuery } from "next-sanity"
 
 import { sanityFetch } from "@/shared/cms/client"
 
-import { SAMPLE_ARTICLES } from "../model/sample-articles"
 import type { ArticleDetail, ArticleSummary } from "../model/types"
 
 const SUMMARY_PROJECTION = `"id": _id, "slug": slug.current, title, excerpt, category, publishedAt,
@@ -14,7 +13,7 @@ const ARTICLES_QUERY = defineQuery(
 )
 
 const ARTICLE_QUERY = defineQuery(
-  `*[_type == "article" && slug.current == $slug][0] { ${SUMMARY_PROJECTION}, body }`,
+  `*[_type == "article" && slug.current == $slug][0] { ${SUMMARY_PROJECTION}, "body": coalesce(body, []) }`,
 )
 
 export async function getArticles(): Promise<ArticleSummary[]> {
@@ -22,18 +21,7 @@ export async function getArticles(): Promise<ArticleSummary[]> {
   cacheTag("article")
   cacheLife("hours")
 
-  return sanityFetch(
-    ARTICLES_QUERY,
-    SAMPLE_ARTICLES.map(({ id, slug, title, excerpt, category, publishedAt, readingMinutes }) => ({
-      id,
-      slug,
-      title,
-      excerpt,
-      category,
-      publishedAt,
-      readingMinutes,
-    })),
-  )
+  return sanityFetch<ArticleSummary[]>(ARTICLES_QUERY)
 }
 
 export async function getArticle(slug: string): Promise<ArticleDetail | null> {
@@ -41,6 +29,5 @@ export async function getArticle(slug: string): Promise<ArticleDetail | null> {
   cacheTag("article")
   cacheLife("hours")
 
-  const fallback = SAMPLE_ARTICLES.find((article) => article.slug === slug) ?? null
-  return sanityFetch(ARTICLE_QUERY, fallback, { slug })
+  return sanityFetch<ArticleDetail | null>(ARTICLE_QUERY, { slug })
 }

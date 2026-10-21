@@ -5,7 +5,7 @@ import { getServerEnv } from "@/shared/lib/env.server"
 import { consoleNotifier } from "./console-notifier"
 import { createBookingNotifier } from "./create-booking-notifier"
 
-const env = (vars: Record<string, string>) => getServerEnv(vars as NodeJS.ProcessEnv)
+const env = (vars: Record<string, string>) => getServerEnv(vars)
 
 describe("createBookingNotifier", () => {
   it("defaults to the console notifier", () => {

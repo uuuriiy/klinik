@@ -29,10 +29,12 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
           <p className="text-sm text-muted-foreground md:text-base">{doctor.role}</p>
         </div>
       </Link>
-      <p className="text-sm">
-        <span className="text-muted-foreground">Досвід </span>
-        <span className="font-medium">{formatYears(doctor.experienceYears)}</span>
-      </p>
+      {!!doctor.experienceYears && (
+        <p className="text-sm">
+          <span className="text-muted-foreground">Досвід </span>
+          <span className="font-medium">{formatYears(doctor.experienceYears)}</span>
+        </p>
+      )}
       {doctor.focusAreas.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
           {doctor.focusAreas.slice(0, 2).map((area) => (

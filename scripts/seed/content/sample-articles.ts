@@ -1,7 +1,7 @@
 import { toBlocks } from "./to-blocks"
-import type { ArticleDetail } from "./types"
+import type { ArticleDetail } from "../../../src/features/news/model/types"
 
-// Original sample articles shown while Sanity is not connected. Newest first.
+// Seed content for `pnpm seed` (newest first) — never rendered by the site directly.
 export const SAMPLE_ARTICLES: ArticleDetail[] = [
   {
     id: "article-knee-arthrosis",

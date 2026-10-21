@@ -3,8 +3,6 @@ import { defineQuery } from "next-sanity"
 
 import { sanityFetch } from "@/shared/cms/client"
 
-import { SAMPLE_SERVICES } from "../model/sample-services"
-import { toServiceSummary } from "../model/to-summary"
 import type { ServiceDetail, ServiceOption, ServiceSummary } from "../model/types"
 
 const SUMMARY_PROJECTION = `"id": _id, "slug": slug.current, title, summary,
@@ -16,8 +14,16 @@ const SERVICES_QUERY = defineQuery(
 
 const SERVICE_QUERY = defineQuery(
   `*[_type == "service" && slug.current == $slug][0] {
-    ${SUMMARY_PROJECTION}, lead, facts, benefits, steps, indications, preparation, faq,
-    directions[] { title, text, procedures, "regionSlug": region->slug.current }
+    ${SUMMARY_PROJECTION}, lead,
+    "facts": coalesce(facts, []),
+    "benefits": coalesce(benefits, []),
+    "steps": coalesce(steps, []),
+    "indications": coalesce(indications, []),
+    "preparation": coalesce(preparation[] { title, "items": coalesce(items, []) }, []),
+    "faq": coalesce(faq, []),
+    "directions": coalesce(directions[] {
+      title, text, "procedures": coalesce(procedures, []), "regionSlug": region->slug.current
+    }, [])
   }`,
 )
 
@@ -26,7 +32,7 @@ export async function getServices(): Promise<ServiceSummary[]> {
   cacheTag("service")
   cacheLife("hours")
 
-  return sanityFetch(SERVICES_QUERY, SAMPLE_SERVICES.map(toServiceSummary))
+  return sanityFetch<ServiceSummary[]>(SERVICES_QUERY)
 }
 
 export async function getService(slug: string): Promise<ServiceDetail | null> {
@@ -34,8 +40,7 @@ export async function getService(slug: string): Promise<ServiceDetail | null> {
   cacheTag("service")
   cacheLife("hours")
 
-  const fallback = SAMPLE_SERVICES.find((service) => service.slug === slug) ?? null
-  return sanityFetch(SERVICE_QUERY, fallback, { slug })
+  return sanityFetch<ServiceDetail | null>(SERVICE_QUERY, { slug })
 }
 
 /** Options for the booking form's "Послуга" select. */

@@ -1,6 +1,6 @@
-import type { RegionDetail } from "./types"
+import type { RegionDetail } from "../../../src/features/services/model/types"
 
-// Original sample content shown while Sanity is not connected. Order = order on the site.
+// Seed content for `pnpm seed` — never rendered by the site directly.
 export const SAMPLE_REGIONS: RegionDetail[] = [
   {
     id: "region-knee",

@@ -3,7 +3,6 @@ import { defineQuery } from "next-sanity"
 
 import { sanityFetch } from "@/shared/cms/client"
 
-import { SAMPLE_PROGRAMS } from "../model/sample-programs"
 import type { ProgramDetail, ProgramSummary } from "../model/types"
 
 const SUMMARY_PROJECTION = `"id": _id, "slug": slug.current, title, kind, summary`
@@ -25,16 +24,7 @@ export async function getPrograms(): Promise<ProgramSummary[]> {
   cacheTag("rehabProgram")
   cacheLife("hours")
 
-  return sanityFetch(
-    PROGRAMS_QUERY,
-    SAMPLE_PROGRAMS.map(({ id, slug, title, kind, summary }) => ({
-      id,
-      slug,
-      title,
-      kind,
-      summary,
-    })),
-  )
+  return sanityFetch<ProgramSummary[]>(PROGRAMS_QUERY)
 }
 
 export async function getProgram(slug: string): Promise<ProgramDetail | null> {
@@ -42,6 +32,5 @@ export async function getProgram(slug: string): Promise<ProgramDetail | null> {
   cacheTag("rehabProgram")
   cacheLife("hours")
 
-  const fallback = SAMPLE_PROGRAMS.find((program) => program.slug === slug) ?? null
-  return sanityFetch(PROGRAM_QUERY, fallback, { slug })
+  return sanityFetch<ProgramDetail | null>(PROGRAM_QUERY, { slug })
 }

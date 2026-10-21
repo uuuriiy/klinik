@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings=0",
-    "lint:fix": "eslint --fix",
+    "lint": "next typegen && eslint --max-warnings=0",
+    "lint:fix": "next typegen && eslint --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "lhci": "lhci autorun",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "seed": "sanity exec scripts/seed-sanity.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/vision": "^6.20.0",
@@ -40,6 +41,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@lhci/cli": "^0.15.1",
+    "@next/env": "16.4.2",
     "@playwright/test": "^1.64.1",
     "@tailwindcss/turbopack": "^4",
     "@testing-library/dom": "^10.4.2",

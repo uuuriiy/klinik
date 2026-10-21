@@ -1,6 +1,6 @@
-import type { ServiceDetail } from "./types"
+import type { ServiceDetail } from "../../../src/features/services/model/types"
 
-// Original sample content shown while Sanity is not connected. Replace with the clinic's texts.
+// Seed content for `pnpm seed` — never rendered by the site directly.
 export const SAMPLE_SERVICES: ServiceDetail[] = [
   {
     id: "service-consultations",

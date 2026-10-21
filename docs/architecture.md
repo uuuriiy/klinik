@@ -46,8 +46,8 @@ ends up in page bundles.
 | `layout`          | all                                                  | Header (CMS-driven mega menu), footer, mobile bar, 404           |
 
 Pages that combine features (a service page shows its doctors) do the composing in the route,
-so features never import each other's internals. Every data reader falls back to the feature's
-`model/sample-*.ts` while Sanity is not connected.
+so features never import each other's internals. All content comes from Sanity; there is no local
+fallback. Sample content lives only in `scripts/seed/content/` and reaches the site via `pnpm seed`.
 
 ### Design system
 
@@ -88,8 +88,8 @@ Sanity ──GROQ──▶ features/*/api (`'use cache'` + cacheTag) ──▶ s
 
 - **Cache Components** is on. CMS queries are `'use cache'` functions tagged with the document type
   (`cacheTag("doctor")`), so a Sanity webhook can call `revalidateTag` later.
-- Until `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, `sanityFetch` returns each feature's fallback data.
-  Dev, CI and E2E all run without a CMS.
+- Sanity is required: `src/shared/cms/config.ts` throws if `NEXT_PUBLIC_SANITY_PROJECT_ID` is missing.
+  Queries `coalesce` every array to `[]`, so a list an editor leaves empty never crashes a page.
 
 ## Booking requests (variant A)
 
@@ -109,7 +109,7 @@ Requests are sent to staff. No slot booking happens on the site.
 
 1. `src/features/<name>/` with an `index.ts` exporting the public API.
 2. CMS content? Add `cms/<type>.schema.ts` + `cms/index.ts`, register the types in
-   `src/studio/sanity.config.ts`, and add a `'use cache'` query in `api/` with fallback data.
+   `src/studio/sanity.config.ts`, and add a `'use cache'` query in `api/` (`coalesce` arrays to `[]`).
 3. Compose it in a route under `src/app/(site)/…`.
 4. Tests next to the code; an E2E spec in `tests/e2e/` for user-facing flows.
 5. `pnpm check && pnpm test:e2e`.

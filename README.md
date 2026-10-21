@@ -12,18 +12,19 @@ cp .env.example .env.local
 pnpm dev                          # http://localhost:3000
 ```
 
-The site runs without any keys: CMS content falls back to local data, and booking requests are
-logged to the console (`NOTIFIER_MODE=console`).
+All content comes from Sanity (`.env.example` already points at the project). Booking requests are
+logged to the console until notifications are configured (`NOTIFIER_MODE=console`).
 
-### Connect Sanity
+### Sanity
 
 ```bash
-pnpm dlx sanity@latest login
-pnpm dlx sanity@latest init --bare   # create a project, note the project id
+pnpm exec sanity login                                          # once
+pnpm exec sanity cors add http://localhost:3000 --credentials   # once per origin
+pnpm seed                                                       # only for an empty dataset
 ```
 
-Set `NEXT_PUBLIC_SANITY_PROJECT_ID` in `.env.local`, add `http://localhost:3000` as a CORS origin
-(with credentials) in the Sanity project settings, and open http://localhost:3000/studio.
+The Studio runs inside the app at http://localhost:3000/studio. `pnpm seed` loads the sample
+content from `scripts/seed/content/` and never overwrites documents edited in the Studio.
 
 ### Enable booking notifications
 

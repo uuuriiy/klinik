@@ -24,7 +24,9 @@ interface DoctorProfileProps {
 /** Profile: who, what they treat and how to book — all above the fold. */
 export function DoctorProfile({ doctor, services }: DoctorProfileProps) {
   const facts = [
-    { label: "Досвід", value: formatYears(doctor.experienceYears) },
+    ...(doctor.experienceYears
+      ? [{ label: "Досвід", value: formatYears(doctor.experienceYears) }]
+      : []),
     ...(doctor.languages.length > 0
       ? [{ label: "Мови консультацій", value: doctor.languages.join(", ") }]
       : []),
@@ -66,14 +68,16 @@ export function DoctorProfile({ doctor, services }: DoctorProfileProps) {
                 </li>
               ))}
             </ul>
-            <dl className="grid gap-4 border-y border-border py-5 sm:grid-cols-2">
-              {facts.map((fact) => (
-                <div key={fact.label} className="grid gap-1">
-                  <dt className="text-sm text-muted-foreground">{fact.label}</dt>
-                  <dd className="font-heading text-xl">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
+            {facts.length > 0 && (
+              <dl className="grid gap-4 border-y border-border py-5 sm:grid-cols-2">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="grid gap-1">
+                    <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+                    <dd className="font-heading text-xl">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
               <BookButton href={`#${siteConfig.booking.sectionId}`}>
                 Записатися до лікаря

@@ -1,6 +1,6 @@
-import type { ProgramDetail } from "./types"
+import type { ProgramDetail } from "../../../src/features/rehabilitation/model/types"
 
-// Original sample content shown while Sanity is not connected.
+// Seed content for `pnpm seed` — never rendered by the site directly.
 export const SAMPLE_PROGRAMS: ProgramDetail[] = [
   {
     id: "program-post-operative",
