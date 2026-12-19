@@ -3,6 +3,7 @@ import { ClockIcon, MapPinIcon } from "lucide-react"
 import { fullAddress, siteConfig } from "@/shared/config/site"
 
 const weekdays = siteConfig.workingHours[0]
+const hoursLabel = weekdays ? `${weekdays.days} ${weekdays.hours}` : siteConfig.appointmentNote
 
 /** Thin top bar (desktop): address, hours, messengers — what local patients look for first. */
 export function UtilityBar() {
@@ -16,7 +17,7 @@ export function UtilityBar() {
           </span>
           <span className="flex items-center gap-2">
             <ClockIcon aria-hidden="true" className="size-4" />
-            {weekdays.days} {weekdays.hours}
+            {hoursLabel}
           </span>
         </div>
         <ul className="flex items-center gap-5">

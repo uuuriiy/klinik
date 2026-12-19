@@ -43,9 +43,15 @@ export function PrivacyPolicy() {
             <h2>Ваші права</h2>
             <p>
               Ви можете дізнатися, які дані про вас ми зберігаємо, виправити їх або попросити
-              видалити. Напишіть нам на{" "}
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> або зателефонуйте за
-              номером <a href={siteConfig.phone.href}>{siteConfig.phone.display}</a>.
+              видалити.{" "}
+              {!!siteConfig.email && (
+                <>
+                  Напишіть нам на <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>{" "}
+                  або{" "}
+                </>
+              )}
+              {siteConfig.email ? "зателефонуйте" : "Зателефонуйте"} за номером{" "}
+              <a href={siteConfig.phone.href}>{siteConfig.phone.display}</a>.
             </p>
             <h2>Контакти</h2>
             <p>

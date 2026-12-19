@@ -9,7 +9,9 @@ export function ContactDetails() {
     <div className="grid">
       <DetailRow icon={<MapPinIcon aria-hidden="true" className="size-5" />} title="Адреса">
         <p className="text-lg font-medium">{fullAddress}</p>
-        <p className="text-muted-foreground">{siteConfig.address.building}</p>
+        {!!siteConfig.address.building && (
+          <p className="text-muted-foreground">{siteConfig.address.building}</p>
+        )}
         <a
           href={mapsRouteUrl}
           target="_blank"
@@ -39,20 +41,26 @@ export function ContactDetails() {
           ))}
         </ul>
       </DetailRow>
-      <DetailRow icon={<MailIcon aria-hidden="true" className="size-5" />} title="Email">
-        <a href={`mailto:${siteConfig.email}`} className="text-lg font-medium hover:text-primary">
-          {siteConfig.email}
-        </a>
-      </DetailRow>
+      {!!siteConfig.email && (
+        <DetailRow icon={<MailIcon aria-hidden="true" className="size-5" />} title="Email">
+          <a href={`mailto:${siteConfig.email}`} className="text-lg font-medium hover:text-primary">
+            {siteConfig.email}
+          </a>
+        </DetailRow>
+      )}
       <DetailRow icon={<ClockIcon aria-hidden="true" className="size-5" />} title="Графік роботи">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-lg">
-          {siteConfig.workingHours.map(({ days, hours }) => (
-            <div key={days} className="contents">
-              <dt className="text-muted-foreground">{days}</dt>
-              <dd className="font-medium">{hours}</dd>
-            </div>
-          ))}
-        </dl>
+        {siteConfig.workingHours.length > 0 ? (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-lg">
+            {siteConfig.workingHours.map(({ days, hours }) => (
+              <div key={days} className="contents">
+                <dt className="text-muted-foreground">{days}</dt>
+                <dd className="font-medium">{hours}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="text-lg font-medium">{siteConfig.appointmentNote}</p>
+        )}
       </DetailRow>
     </div>
   )

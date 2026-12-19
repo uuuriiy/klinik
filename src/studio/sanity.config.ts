@@ -13,7 +13,7 @@ import { sharedSchemaTypes } from "@/shared/cms/object-types"
 
 export const studioConfig = defineConfig({
   basePath: "/studio",
-  title: "Клініка — CMS",
+  title: "orthotrauma.clh — CMS",
   projectId: sanityConfig.projectId,
   dataset: sanityConfig.dataset,
   schema: {
