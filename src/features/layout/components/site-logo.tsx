@@ -1,21 +1,20 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { siteConfig } from "@/shared/config/site"
 
-// Placeholder mark until the client's logo files arrive.
+import logo from "../assets/logo.png"
+
 export function SiteLogo() {
   return (
-    <Link
-      href="/"
-      className="flex items-center gap-2 font-heading text-lg font-bold tracking-tight"
-    >
-      <span
-        aria-hidden="true"
-        className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground"
-      >
-        +
+    <Link href="/" className="flex items-center gap-3">
+      <Image src={logo} alt="" width={48} height={48} preload className="size-12 shrink-0" />
+      <span className="grid leading-tight">
+        <span className="font-heading text-lg font-bold tracking-tight">{siteConfig.name}</span>
+        <span className="hidden text-xs text-muted-foreground sm:block lg:hidden xl:block">
+          {siteConfig.tagline}
+        </span>
       </span>
-      {siteConfig.name}
     </Link>
   )
 }

@@ -60,14 +60,15 @@ export function ContactsPage() {
           "@type": "MedicalClinic",
           name: siteConfig.legalName,
           telephone: siteConfig.phone.href.replace("tel:", ""),
-          email: siteConfig.email,
+          email: siteConfig.email ?? undefined,
+          sameAs: siteConfig.socialProfiles,
           url: siteConfig.url,
           medicalSpecialty: "Orthopedic",
           address: {
             "@type": "PostalAddress",
             streetAddress: siteConfig.address.street,
             addressLocality: siteConfig.address.city,
-            postalCode: siteConfig.address.postalCode,
+            postalCode: siteConfig.address.postalCode ?? undefined,
             addressCountry: "UA",
           },
           openingHoursSpecification: siteConfig.workingHours
