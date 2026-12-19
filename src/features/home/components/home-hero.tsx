@@ -3,8 +3,9 @@ import { BookButton } from "@/shared/components/book-button"
 import { CallButton } from "@/shared/components/call-button"
 import { Container } from "@/shared/components/container"
 import { Eyebrow } from "@/shared/components/eyebrow"
-import { PlaceholderImage } from "@/shared/components/placeholder-image"
 import { siteConfig } from "@/shared/config/site"
+
+import { HeroVisual } from "./hero-visual"
 
 export async function HomeHero() {
   const regions = await getRegions()
@@ -38,15 +39,13 @@ export async function HomeHero() {
         </div>
 
         <div className="relative">
-          <PlaceholderImage
-            label="Фото: лікар з пацієнтом"
-            tone="sage"
-            className="aspect-[4/3] w-full sm:aspect-[4/5] lg:aspect-[5/6]"
-          />
-          <div className="absolute -bottom-6 left-4 max-w-64 rounded-3xl bg-card p-5 shadow-lg ring-1 ring-border md:-left-8">
-            <p className="font-heading text-3xl text-primary">1 день</p>
+          <HeroVisual className="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[5/6]" />
+          <div className="relative mx-4 -mt-10 max-w-72 rounded-3xl bg-card p-5 shadow-lg ring-1 ring-border sm:absolute sm:-bottom-6 sm:left-4 sm:mx-0 sm:mt-0 md:-left-8">
+            <p className="font-heading text-2xl whitespace-nowrap text-primary">
+              За е-направленням
+            </p>
             <p className="text-sm text-muted-foreground">
-              від консультації до діагнозу: огляд, УЗД і рентген в одному місці
+              від сімейного лікаря — запишіться телефоном або в Instagram
             </p>
           </div>
         </div>

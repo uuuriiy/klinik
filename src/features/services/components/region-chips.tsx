@@ -3,6 +3,7 @@ import Link from "next/link"
 import { cn } from "@/shared/lib/utils"
 
 import { regionHref } from "../lib/routes"
+import { sortRegionsForBodyMap } from "../model/body-map-hotspots"
 import type { RegionSummary } from "../model/types"
 
 interface RegionChipsProps {
@@ -14,7 +15,7 @@ interface RegionChipsProps {
 export function RegionChips({ regions, className }: RegionChipsProps) {
   return (
     <ul className={cn("flex flex-wrap gap-2", className)}>
-      {regions.map((region) => (
+      {sortRegionsForBodyMap(regions).map((region) => (
         <li key={region.slug}>
           <Link
             href={regionHref(region.slug)}
