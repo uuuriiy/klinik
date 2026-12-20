@@ -2,7 +2,6 @@ import { BookButton } from "@/shared/components/book-button"
 import { CallButton } from "@/shared/components/call-button"
 import { JsonLd } from "@/shared/components/json-ld"
 import { PageHero } from "@/shared/components/page-hero"
-import { PlaceholderImage } from "@/shared/components/placeholder-image"
 import { Section } from "@/shared/components/section"
 import { SectionHeading } from "@/shared/components/section-heading"
 import { StepList } from "@/shared/components/step-list"
@@ -10,6 +9,7 @@ import { siteConfig } from "@/shared/config/site"
 
 import { ContactDetails } from "./contact-details"
 import { LocationMap } from "./location-map"
+import { RouteHelpCard } from "./route-help-card"
 
 const ROUTE_STEPS = [
   { title: "Головний вхід", text: "Заходьте на територію лікарні через центральну прохідну." },
@@ -51,7 +51,7 @@ export function ContactsPage() {
         />
         <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <StepList steps={ROUTE_STEPS} />
-          <PlaceholderImage label="Відео: маршрут від входу до центру" className="min-h-64" />
+          <RouteHelpCard />
         </div>
       </Section>
       <JsonLd
