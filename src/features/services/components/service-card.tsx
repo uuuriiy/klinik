@@ -47,7 +47,7 @@ export function ServiceCard({ service, featured = false, className }: ServiceCar
         {!!service.highlight && (
           <p
             className={cn(
-              "mt-2 w-fit rounded-full bg-sand px-3 py-1 text-sm font-medium text-accent-foreground",
+              "mt-2 w-fit rounded-xl bg-sand px-3 py-1 text-sm font-medium text-balance text-accent-foreground",
               featured && "bg-primary-foreground/15 text-primary-foreground",
             )}
           >
