@@ -5,6 +5,10 @@ import { BookingRequestSection } from "@/features/booking-request"
 import { DoctorProfile, getDoctor, getDoctors } from "@/features/doctors"
 import { getServices, serviceHref } from "@/features/services"
 
+// The whole page (and the 404 for an unknown slug) depends on the slug, so there is no shared
+// App Shell to prefetch. Every slug is prerendered, so a blocking navigation is still fast.
+export const instant = false
+
 export async function generateStaticParams() {
   const doctors = await getDoctors()
   return doctors.map((doctor) => ({ slug: doctor.slug }))
