@@ -29,3 +29,10 @@ export const PATIENT_PATH: TitledText[] = [
   { title: "Лікування", text: "Амбулаторно або в стаціонарі — за планом, який ви розумієте." },
   { title: "Відновлення", text: "Реабілітація й контрольні огляди до повного результату." },
 ]
+
+/** What a patient gets at the first visit — shown on the consultation booking tile. */
+export const CONSULTATION_POINTS = [
+  "Огляд і функціональні тести суглоба",
+  "УЗД на прийомі, якщо потрібно",
+  "Пояснення і письмовий план лікування",
+] as const
