@@ -19,6 +19,10 @@ test.describe("site layout", () => {
     const menu = page.getByRole("dialog", { name: "Меню" })
 
     await expect(menu).toBeVisible()
+    await expect(menu.getByRole("link", { name: "Артроскопія" })).toBeHidden()
+    const servicesToggle = menu.getByRole("button", { name: "Підрозділи: Послуги" })
+    await servicesToggle.click()
+    await expect(servicesToggle).toHaveAttribute("aria-expanded", "true")
     await expect(menu.getByRole("link", { name: "Артроскопія" })).toBeVisible()
     await expectAccessible(page)
 

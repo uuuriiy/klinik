@@ -10,8 +10,9 @@ interface ConsentFieldProps {
 
 export function ConsentField({ error }: ConsentFieldProps) {
   return (
-    <Field orientation="horizontal" data-invalid={error !== undefined}>
-      <Checkbox {...fieldA11yProps("consent", error)} />
+    <Field orientation="horizontal" data-invalid={error !== undefined} className="items-start">
+      {/* mt-1 centres the box on the first line of the label, not on the whole block. */}
+      <Checkbox {...fieldA11yProps("consent", error)} className="mt-1" />
       <div className="grid gap-1">
         <FieldLabel htmlFor="consent" className="text-base leading-snug font-normal">
           <span>
