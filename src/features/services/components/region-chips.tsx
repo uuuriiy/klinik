@@ -14,12 +14,12 @@ interface RegionChipsProps {
 /** "Що вас турбує?" — one tap from the hero to the right body region. */
 export function RegionChips({ regions, className }: RegionChipsProps) {
   return (
-    <ul className={cn("flex flex-wrap gap-2", className)}>
+    <ul className={cn("grid grid-cols-2 gap-2 sm:flex sm:flex-wrap", className)}>
       {sortRegionsForBodyMap(regions).map((region) => (
-        <li key={region.slug}>
+        <li key={region.slug} className="grid">
           <Link
             href={regionHref(region.slug)}
-            className="inline-flex h-11 items-center rounded-full border border-foreground/15 bg-card px-5 font-medium transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            className="flex min-h-11 items-center justify-center rounded-full border border-foreground/15 bg-card px-3 py-2 text-center leading-tight font-medium transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground sm:px-5"
           >
             {region.shortTitle}
           </Link>
